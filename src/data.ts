@@ -1,0 +1,282 @@
+// bundled docs for hover tooltips + name completion. one line each, kid language.
+
+export const TAGS: Record<string, string> = {
+  html: "the whole page lives inside this",
+  head: "info about the page that isn't shown, like the title",
+  body: "everything you can see on the page goes in here",
+  title: "the name shown on the browser tab",
+  meta: "extra info about the page, like the character set",
+  link: "connects another file, like your style.css",
+  style: "css written inside the html (boba drops wants it in style.css instead)",
+  script: "javascript (not allowed in boba drops!)",
+  h1: "the biggest heading, usually the page title",
+  h2: "a smaller heading for sections",
+  h3: "an even smaller heading",
+  h4: "a small heading",
+  h5: "a tiny heading",
+  h6: "the tiniest heading",
+  p: "a paragraph of text",
+  a: "a link to another page or site (use href)",
+  img: "an image (use src with a full https link, and alt to describe it)",
+  ul: "a bullet list (put li items inside)",
+  ol: "a numbered list (put li items inside)",
+  li: "one item in a list",
+  div: "a box to group things together",
+  span: "a small inline wrapper for part of some text",
+  br: "a line break",
+  hr: "a horizontal line across the page",
+  strong: "important text, shown in bold",
+  b: "bold text",
+  em: "emphasized text, shown in italics",
+  i: "italic text",
+  u: "underlined text",
+  mark: "highlighted text",
+  small: "small side-comment text",
+  sub: "subscript text, like the 2 in H2O",
+  sup: "superscript text, like the 2 in x²",
+  blockquote: "a quote from somewhere else",
+  q: "a short inline quote",
+  cite: "the name of a book, movie or other work",
+  code: "a bit of code, shown in monospace",
+  pre: "text that keeps its spaces and line breaks",
+  header: "the top part of the page or a section",
+  footer: "the bottom part of the page or a section",
+  nav: "a group of navigation links",
+  main: "the main content of the page",
+  section: "a section of the page with its own topic",
+  article: "a self-contained piece, like a blog post",
+  aside: "side content, like a sidebar",
+  figure: "an image or diagram with a caption",
+  figcaption: "the caption for a figure",
+  table: "a table of rows and columns",
+  thead: "the header rows of a table",
+  tbody: "the main rows of a table",
+  tr: "one row in a table",
+  th: "a header cell in a table",
+  td: "a normal cell in a table",
+  caption: "a title for a table",
+  form: "a group of inputs",
+  input: "a box you can type in or click",
+  button: "a clickable button",
+  label: "a label for an input",
+  textarea: "a big box for typing lots of text",
+  select: "a dropdown menu",
+  option: "one choice in a dropdown",
+  details: "a box that opens and closes when clicked",
+  summary: "the clickable title of a details box",
+  iframe: "a page inside your page",
+  video: "a video player",
+  audio: "an audio player",
+  source: "a file for a video or audio player",
+  abbr: "an abbreviation, with the full words in title",
+  time: "a date or time",
+  dl: "a list of terms and descriptions",
+  dt: "a term in a description list",
+  dd: "the description of a term",
+  del: "text that was deleted, shown crossed out",
+  ins: "text that was added",
+  kbd: "a keyboard key, like Ctrl",
+  center: "old way to center things (use css text-align instead)",
+  marquee: "scrolling text (very old, but fun)",
+  font: "old way to style text (use css instead)",
+};
+
+export const PROPS: Record<string, string> = {
+  color: "the text colour",
+  "background-color": "the colour behind an element",
+  background: "shortcut for all the background stuff",
+  "background-image": "an image behind an element, like url(https://…)",
+  "background-size": "how big the background image is (try cover)",
+  "background-repeat": "whether the background image tiles",
+  "background-position": "where the background image sits",
+  "font-size": "how big the text is (16px is normal)",
+  "font-family": "the font, like Arial or monospace",
+  "font-weight": "how bold the text is (bold, 400, 700)",
+  "font-style": "italic or normal",
+  font: "shortcut for all the font stuff",
+  "text-align": "left, center or right",
+  "text-decoration": "underline, line-through or none",
+  "text-transform": "uppercase, lowercase or capitalize",
+  "text-shadow": "a shadow behind text",
+  "line-height": "space between lines of text",
+  "letter-spacing": "space between letters",
+  "word-spacing": "space between words",
+  "white-space": "how spaces and line breaks are handled",
+  margin: "space outside an element",
+  "margin-top": "space above an element",
+  "margin-bottom": "space below an element",
+  "margin-left": "space to the left of an element",
+  "margin-right": "space to the right of an element",
+  padding: "space inside an element, around its content",
+  "padding-top": "space inside, at the top",
+  "padding-bottom": "space inside, at the bottom",
+  "padding-left": "space inside, on the left",
+  "padding-right": "space inside, on the right",
+  border: "a line around an element, like 2px solid black",
+  "border-color": "the colour of the border",
+  "border-width": "how thick the border is",
+  "border-style": "solid, dashed, dotted…",
+  "border-radius": "rounded corners",
+  "border-top": "the border on top",
+  "border-bottom": "the border on the bottom",
+  "border-left": "the border on the left",
+  "border-right": "the border on the right",
+  outline: "a line outside the border",
+  width: "how wide an element is",
+  height: "how tall an element is",
+  "max-width": "the widest an element can get",
+  "min-width": "the narrowest an element can get",
+  "max-height": "the tallest an element can get",
+  "min-height": "the shortest an element can get",
+  display: "how an element lays out (block, inline, flex, grid, none)",
+  position: "static, relative, absolute, fixed or sticky",
+  top: "distance from the top (with position)",
+  bottom: "distance from the bottom (with position)",
+  left: "distance from the left (with position)",
+  right: "distance from the right (with position)",
+  inset: "shortcut for top, right, bottom and left",
+  "z-index": "which element sits on top",
+  float: "push an element left or right with text wrapping around",
+  clear: "stop floating elements from wrapping around",
+  overflow: "what happens when content is too big (hidden, scroll)",
+  "overflow-x": "overflow left and right",
+  "overflow-y": "overflow up and down",
+  opacity: "how see-through an element is (0 to 1)",
+  visibility: "visible or hidden",
+  cursor: "the mouse pointer shape (pointer, crosshair…)",
+  "box-shadow": "a shadow around an element",
+  "box-sizing": "whether width includes padding and border (border-box)",
+  "list-style": "the bullet style of a list",
+  "list-style-type": "the kind of bullet (disc, square, none…)",
+  "flex-direction": "row or column for flexbox",
+  "flex-wrap": "whether flex items wrap onto new lines",
+  "justify-content": "spread items along the main direction (center, space-between)",
+  "align-items": "line items up across the main direction (center)",
+  "align-content": "spacing of wrapped lines in flex or grid",
+  "align-self": "alignment for one item",
+  "justify-items": "alignment of grid items",
+  "place-items": "shortcut for align-items and justify-items",
+  flex: "how much a flex item grows or shrinks",
+  "flex-grow": "how much a flex item grows",
+  "flex-shrink": "how much a flex item shrinks",
+  "flex-basis": "a flex item's starting size",
+  gap: "space between flex or grid items",
+  "row-gap": "space between rows",
+  "column-gap": "space between columns",
+  "grid-template-columns": "the columns of a grid, like 1fr 1fr",
+  "grid-template-rows": "the rows of a grid",
+  "grid-column": "which columns a grid item spans",
+  "grid-row": "which rows a grid item spans",
+  "grid-area": "where a grid item goes",
+  "grid-template-areas": "name the areas of a grid",
+  transform: "rotate, scale or move an element",
+  transition: "animate changes smoothly, like on hover",
+  animation: "run a @keyframes animation",
+  "animation-name": "which @keyframes to run",
+  "animation-duration": "how long an animation takes",
+  "animation-iteration-count": "how many times it plays (infinite!)",
+  "animation-delay": "wait before the animation starts",
+  "animation-timing-function": "speed curve of the animation",
+  filter: "effects like blur() or grayscale()",
+  "object-fit": "how an image fills its box (cover, contain)",
+  "aspect-ratio": "keep a width-to-height shape, like 16 / 9",
+  "vertical-align": "line up inline things vertically",
+  content: "text added by ::before or ::after",
+  "text-indent": "indent the first line of text",
+  "word-break": "where long words can break",
+  "user-select": "whether text can be selected",
+  "pointer-events": "whether the mouse can interact",
+  "accent-color": "the colour of checkboxes and other inputs",
+  "scroll-behavior": "smooth scrolling",
+  resize: "whether a box can be resized",
+  "font-variant": "small-caps and other font styles",
+  "text-overflow": "show … when text is cut off",
+  columns: "split text into newspaper columns",
+};
+
+export const VOID_TAGS = new Set([
+  "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr",
+]);
+
+// tags that can be closed for you by the browser, so a missing </p> isn't worth a squiggle
+export const OPTIONAL_CLOSE = new Set([
+  "p", "li", "dt", "dd", "option", "tr", "td", "th", "thead", "tbody", "tfoot", "html", "head", "body",
+]);
+
+// tags the browser knows even if they aren't in our docs list
+export const EXTRA_KNOWN_TAGS = new Set([
+  "svg", "path", "circle", "rect", "line", "g", "polygon", "polyline", "ellipse", "text", "canvas",
+  "picture", "map", "area", "col", "colgroup", "tfoot", "embed", "object", "param", "track", "wbr",
+  "noscript", "template", "slot", "progress", "meter", "output", "fieldset", "legend", "datalist",
+  "optgroup", "address", "bdi", "bdo", "data", "dfn", "rp", "rt", "ruby", "s", "samp", "var", "hgroup",
+  "menu", "search", "dialog", "base", "big", "tt", "strike", "blink",
+]);
+
+export const isKnownTag = (t: string) => t in TAGS || EXTRA_KNOWN_TAGS.has(t) || t.includes("-");
+
+export const isKnownProp = (p: string) =>
+  p in PROPS || p.startsWith("--") || p.startsWith("-") || EXTRA_PROPS.has(p);
+
+const EXTRA_PROPS = new Set([
+  "all", "appearance", "backdrop-filter", "background-attachment", "background-clip", "background-origin",
+  "background-blend-mode", "border-collapse", "border-spacing", "border-image", "border-top-left-radius",
+  "border-top-right-radius", "border-bottom-left-radius", "border-bottom-right-radius",
+  "border-top-color", "border-bottom-color", "border-left-color", "border-right-color",
+  "border-top-width", "border-bottom-width", "border-left-width", "border-right-width",
+  "border-top-style", "border-bottom-style", "border-left-style", "border-right-style",
+  "caret-color", "clip-path", "column-count", "column-width", "column-rule", "counter-increment",
+  "counter-reset", "direction", "empty-cells", "flex-flow", "font-stretch", "grid", "grid-auto-flow",
+  "grid-auto-columns", "grid-auto-rows", "grid-column-start", "grid-column-end", "grid-row-start",
+  "grid-row-end", "grid-template", "hyphens", "image-rendering", "isolation", "justify-self",
+  "list-style-image", "list-style-position", "margin-block", "margin-inline", "padding-block",
+  "padding-inline", "mask", "mix-blend-mode", "object-position", "order", "outline-color",
+  "outline-offset", "outline-style", "outline-width", "overflow-wrap", "perspective", "place-content",
+  "place-self", "quotes", "rotate", "scale", "translate", "scroll-snap-type", "scroll-snap-align",
+  "scroll-margin", "scroll-padding", "tab-size", "table-layout", "text-decoration-color",
+  "text-decoration-line", "text-decoration-style", "text-decoration-thickness", "text-underline-offset",
+  "transform-origin", "transition-delay", "transition-duration", "transition-property",
+  "transition-timing-function", "animation-direction", "animation-fill-mode", "animation-play-state",
+  "will-change", "writing-mode", "word-wrap", "inset-inline", "inset-block", "block-size", "inline-size",
+  "font-display", "src", "unicode-range", "container", "container-type", "container-name", "zoom",
+]);
+
+// common misspellings kids actually type
+export const PROP_TYPOS: Record<string, string> = {
+  colour: "color",
+  "background-colour": "background-color",
+  "font-colour": "color",
+  "font-color": "color",
+  "text-color": "color",
+  "text-colour": "color",
+  "border-colour": "border-color",
+  "text-size": "font-size",
+  "font-type": "font-family",
+  "align-text": "text-align",
+  "text-allign": "text-align",
+  centre: "center",
+};
+
+export function levenshtein(a: string, b: string): number {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return dp[a.length][b.length];
+}
+
+export function closest(word: string, options: string[], max = 2): string | null {
+  let best: string | null = null;
+  let bestD = max + 1;
+  for (const o of options) {
+    const d = levenshtein(word, o);
+    if (d < bestD) [best, bestD] = [o, d];
+  }
+  return best;
+}
+
+export const mdnTag = (t: string) => `https://developer.mozilla.org/en-US/docs/Web/HTML/Element/${t}`;
+export const mdnProp = (p: string) => `https://developer.mozilla.org/en-US/docs/Web/CSS/${p}`;
+export const w3Tag = (t: string) => `https://www.w3schools.com/tags/tag_${t}.asp`;
+export const w3Prop = () => `https://www.w3schools.com/cssref/index.php`;
+export const searchUrl = (q: string) => `https://www.google.com/search?q=${encodeURIComponent(q)}`;

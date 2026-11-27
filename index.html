@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <title>visor</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1520'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' text-anchor='middle' fill='%23c98bb9'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+  </head>
+  <body data-view="editor">
+    <a class="skip" href="#editor">skip to the editor</a>
+
+    <header class="topbar">
+      <button id="toggle-files" class="btn icon" aria-expanded="true" aria-controls="sidebar" title="show or hide files">☰<span class="sr">files</span></button>
+      <span class="brand" aria-hidden="true">visor</span>
+      <label class="sr" for="project-name">project name</label>
+      <input id="project-name" class="project-name" spellcheck="false" autocomplete="off">
+      <button id="open-projects" class="btn" aria-expanded="false" aria-controls="panel-projects">projects ▾</button>
+      <span id="save-status" class="save-status" role="status" aria-live="polite">loading…</span>
+      <button id="open-checker" class="btn progress" aria-expanded="false" aria-controls="panel-checker">
+        <span id="progress-dots" class="dots" aria-hidden="true"></span>
+        <span id="progress-text">checking…</span>
+      </button>
+      <span class="grow"></span>
+      <span class="group" role="group" aria-label="editor font size">
+        <button id="font-down" class="btn" aria-label="smaller code">A−</button>
+        <button id="font-up" class="btn" aria-label="bigger code">A+</button>
+      </span>
+      <button id="theme" class="btn icon" aria-label="switch to light theme">☾</button>
+      <button id="open-cheat" class="btn" aria-expanded="false" aria-controls="panel-cheat">cheat sheet</button>
+      <button id="open-time" class="btn" aria-expanded="false" aria-controls="panel-time">⏲ time machine</button>
+      <button id="present" class="btn">present</button>
+      <button id="download" class="btn primary">download</button>
+    </header>
+
+    <main class="workspace">
+      <aside id="sidebar" class="sidebar" aria-label="files">
+        <h2 class="side-title">files</h2>
+        <ul id="file-list" class="file-list"></ul>
+        <div class="side-actions">
+          <button id="add-page" class="btn small">+ page</button>
+          <button id="add-css" class="btn small">+ css</button>
+        </div>
+        <div class="side-actions">
+          <button id="import" class="btn small">import…</button>
+          <input id="import-input" type="file" multiple accept=".zip,.html,.htm,.css" hidden>
+        </div>
+      </aside>
+
+      <div class="tabs" role="tablist" aria-label="show editor or preview">
+        <button id="tab-editor" role="tab" aria-selected="true" class="btn">editor</button>
+        <button id="tab-preview" role="tab" aria-selected="false" class="btn">preview</button>
+      </div>
+
+      <div id="split" class="split">
+        <section id="editor-pane" class="pane editor-pane" aria-label="editor">
+          <div class="pane-head">
+            <span id="current-file" class="current-file"></span>
+            <span class="grow"></span>
+            <button id="search-this" class="btn small" title="search the web for the word under your cursor">search this ↗</button>
+            <button id="copy-file" class="btn small">copy file</button>
+          </div>
+          <div id="editor" class="editor"></div>
+        </section>
+
+        <div id="divider" class="divider" role="separator" tabindex="0" aria-orientation="vertical"
+             aria-label="drag to resize the editor and preview" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50"></div>
+
+        <section id="preview-pane" class="pane preview-pane" aria-label="preview">
+          <div class="pane-head">
+            <label for="page-select" class="muted">page</label>
+            <select id="page-select" class="select"></select>
+            <span class="grow"></span>
+            <span class="present-hint">press esc to exit</span>
+            <button id="refresh" class="btn small" title="ctrl+enter">↻ refresh</button>
+          </div>
+          <iframe id="preview" class="preview" sandbox="allow-same-origin" title="live preview of your site"></iframe>
+        </section>
+      </div>
+    </main>
+
+    <aside id="panel-checker" class="panel" hidden aria-labelledby="checker-title">
+      <div class="panel-head"><h2 id="checker-title">boba drops checker</h2><button class="btn icon close" aria-label="close panel">✕</button></div>
+      <div class="panel-body" id="checker-body"></div>
+    </aside>
+
+    <aside id="panel-cheat" class="panel" hidden aria-labelledby="cheat-title">
+      <div class="panel-head"><h2 id="cheat-title">cheat sheet</h2><button class="btn icon close" aria-label="close panel">✕</button></div>
+      <div class="panel-body cheat" id="cheat-body"></div>
+    </aside>
+
+    <aside id="panel-time" class="panel" hidden aria-labelledby="time-title">
+      <div class="panel-head"><h2 id="time-title">time machine</h2><button class="btn icon close" aria-label="close panel">✕</button></div>
+      <div class="panel-body" id="time-body"></div>
+    </aside>
+
+    <aside id="panel-projects" class="panel" hidden aria-labelledby="projects-title">
+      <div class="panel-head"><h2 id="projects-title">projects</h2><button class="btn icon close" aria-label="close panel">✕</button></div>
+      <div class="panel-body" id="projects-body"></div>
+    </aside>
+
+    <dialog id="dialog" class="dialog"></dialog>
+    <div id="toasts" class="toasts"></div>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
