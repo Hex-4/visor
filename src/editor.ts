@@ -256,7 +256,8 @@ const baseTheme = EditorView.theme({
   "&": { height: "100%", background: "var(--bg-editor)", color: "var(--text)" },
   ".cm-content": { caretColor: "var(--accent)", fontFamily: "var(--mono)" },
   ".cm-gutters": { background: "var(--bg-editor)", color: "var(--muted)", border: "none" },
-  ".cm-activeLine": { background: "var(--line)" },
+  // see-through, so the selection layer underneath still shows on the cursor's line
+  ".cm-activeLine": { background: "var(--active-line)" },
   ".cm-activeLineGutter": { background: "var(--line)", color: "var(--text)" },
   "&.cm-focused .cm-cursor": { borderLeftColor: "var(--accent)" },
   "&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection": { background: "var(--selection) !important" },

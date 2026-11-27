@@ -11,6 +11,7 @@
   --bg-editor: #1f1824;
   --bg-raised: #2d2333;
   --line: #2a2030;
+  --active-line: #ffffff0a;
   --border: #44354b;
   --text: #f3e9dc;
   --muted: #b3a2b4;
@@ -35,6 +36,7 @@
   --bg-editor: #fffdf8;
   --bg-raised: #efe5d6;
   --line: #f3eadc;
+  --active-line: #96447f0f;
   --border: #d3c2c9;
   --text: #2a1f2e;
   --muted: #6b5a6e;
